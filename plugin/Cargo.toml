@@ -1,0 +1,21 @@
+[package]
+name = "hiss_and_glory_plugin"
+version = "0.1.0"
+edition = "2021"
+description = "Hiss & Glory as a VST3 / CLAP effect: four-track fuzz tape machine"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de42101" }
+# renamed so the app's ui.rs (`use eframe::egui::...`) compiles unchanged
+eframe = { package = "nih_plug_egui", git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de42101" }
+
+[workspace]
+members = [".", "xtask"]
+
+[profile.release]
+opt-level = 3
