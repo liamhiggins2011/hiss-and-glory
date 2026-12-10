@@ -11,8 +11,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de42101" }
-# renamed so the app's ui.rs (`use eframe::egui::...`) compiles unchanged
-eframe = { package = "nih_plug_egui", git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de42101" }
+nih_plug_egui = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de42101" }
 
 [workspace]
 members = [".", "xtask"]

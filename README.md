@@ -49,13 +49,24 @@ cd hiss-and-glory
 cargo run --release
 ```
 
+### As a VST3 / CLAP plug-in
+
+Hiss & Glory also runs as an audio effect inside your DAW, built with [nih-plug](https://github.com/robbert-vdh/nih-plug). It uses the same DSP and the same 14 presets as the standalone app, and every knob, footswitch and type selector is automatable. On Linux:
+
+```sh
+cd plugin
+./install.sh
+```
+
+That builds it and installs `Hiss and Glory.vst3` into `~/.vst3` and `Hiss and Glory.clap` into `~/.clap`. Rescan plug-ins in your DAW. It's been tested in Ardour on Fedora.
+
 It's written in Rust with [egui/eframe](https://github.com/emilk/egui) for the UI and [cpal](https://github.com/RustAudio/cpal) for audio. I've only run it on Fedora Linux so far. It should build on macOS and Windows, but nobody has tried yet.
 
 ## Help wanted
 
 I'm a musician first, and there's a lot here I'd like more experienced audio developers to look at. If any of this is your thing, please open an issue or a PR, even a small one.
 
-- **Making it a real plug-in.** Right now it's a standalone app, which is awkward if you live in a DAW. There's a half-built VST3/CLAP port using [nih-plug](https://github.com/robbert-vdh/nih-plug) in `plugin/`, and it's paused. If you've shipped a nih-plug plugin before, I'd love some help finishing it.
+- **The plug-in.** The VST3/CLAP version in `plugin/` works in Ardour on Linux. Its editor is still a preset picker and plain sliders, not the full pedalboard, and it hasn't been tried on macOS or Windows or in other DAWs. Reports and help are welcome.
 - **DSP ears.** The fuzz, tape and room models are my best guesses at what those circuits and machines do. If you know how real cassette saturation, wow and flutter, or a spring tank behave, tell me where I'm wrong.
 - **Testing on Mac and Windows.** Does it build? Does audio come out? Do the fonts load?
 - **Presets.** If you make records like this, send me your settings. A preset that nails a specific basement or bedroom sound is worth more than any feature I could add.
