@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build Hiss & Glory as VST3 + CLAP and install into ~/.vst3 and ~/.clap (Linux).
-# (nih-plug's `cargo xtask bundle` chokes on paths with spaces, so bundle by hand.)
+# (nih-plug's `cargo xtask bundle` treats the app's Cargo.toml as the workspace root, so bundle by hand.)
 set -euo pipefail
 cd "$(dirname "$0")"
 cargo build --release --lib
